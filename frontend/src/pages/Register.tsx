@@ -34,19 +34,26 @@ function Register() {
       setError("");
 
       await api.post("/auth/register", {
-        username: email.split("@")[0],
+        name: email.split("@")[0],
         email,
         password,
       });
 
       navigate("/login");
     } catch (err: any) {
-      console.error(err);
+      console.error("Registration error:", err);
 
-      setError(
-        err?.response?.data?.detail ||
-          "Registration failed. Please try again.",
-      );
+      const detail = err?.response?.data?.detail;
+
+      const message = Array.isArray(detail)
+        ? detail
+            .map((item: any) => item?.msg || item)
+            .join(", ")
+        : typeof detail === "string"
+          ? detail
+          : "Registration failed. Please try again.";
+
+      setError(message);
     } finally {
       setLoading(false);
     }
