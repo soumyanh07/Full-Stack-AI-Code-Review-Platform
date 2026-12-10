@@ -9,7 +9,7 @@ import sqlalchemy as sa
 
 
 revision = "0001_repository_ownership"
-down_revision = None
+down_revision = "0000_repository_base"
 branch_labels = None
 depends_on = None
 
